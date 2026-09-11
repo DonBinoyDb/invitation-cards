@@ -26,8 +26,9 @@ const Contact = () => {
   return (
     <div className="min-h-screen pt-32 pb-24 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto">
       <SEO 
-        title="Contact Us" 
-        description="Get in touch with Kalyanakath for your bespoke invitation and luxury stationery needs."
+        title="Contact Us for Custom Invitations" 
+        description="Get in touch with Kalyanakath to discuss your custom wedding invitations, bulk orders, and luxury bespoke stationery needs."
+        keywords="contact Kalyanakath, custom invitation inquiry, order wedding cards, bespoke stationery consultation, luxury wedding card designer contact"
       />
       <div className="text-center mb-16">
         <h1 className="text-4xl md:text-5xl font-serif font-light mb-6">Contact Us</h1>

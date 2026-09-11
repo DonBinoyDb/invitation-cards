@@ -58,8 +58,9 @@ const Collections = () => {
   return (
     <div className="bg-white min-h-screen pt-32 pb-32 px-6 md:px-12 font-sans text-brand-dark">
       <SEO 
-        title="Collections" 
-        description="Explore our exquisite collections of bespoke invitations and luxury stationery."
+        title="Our Invitation Collections" 
+        description="Explore our exquisite collections of bespoke wedding invitations, modern minimalism cards, classic elegant designs, and luxury stationery crafted for your perfect day."
+        keywords="wedding invitation collections, luxury card designs, elegant wedding cards, modern minimalism invitations, classic wedding stationery, custom invites, bespoke card gallery"
       />
       <div className="max-w-7xl mx-auto">
         

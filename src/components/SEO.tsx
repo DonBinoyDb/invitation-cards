@@ -3,13 +3,14 @@ import { Helmet } from 'react-helmet-async';
 interface SEOProps {
   title: string;
   description: string;
+  keywords?: string;
   name?: string;
   type?: string;
   image?: string;
   url?: string;
 }
 
-export default function SEO({ title, description, name = 'Kalyanakath', type = 'website', image, url }: SEOProps) {
+export default function SEO({ title, description, keywords, name = 'Kalyanakath', type = 'website', image, url }: SEOProps) {
   const fullTitle = `${title} | ${name}`;
   
   return (
@@ -17,6 +18,7 @@ export default function SEO({ title, description, name = 'Kalyanakath', type = '
       {/* Standard metadata tags */}
       <title>{fullTitle}</title>
       <meta name='description' content={description} />
+      {keywords && <meta name='keywords' content={keywords} />}
       
       {/* OpenGraph tags */}
       <meta property='og:type' content={type} />

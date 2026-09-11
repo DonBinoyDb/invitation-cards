@@ -76,8 +76,9 @@ const Home = () => {
   return (
     <div className="w-full bg-white font-sans text-brand-dark overflow-x-hidden">
       <SEO 
-        title="Bespoke Invitations" 
-        description="Kalyanakath offers bespoke invitations, luxury stationery, and fine typography for your special moments."
+        title="Luxury Bespoke Wedding Invitations" 
+        description="Discover Kalyanakath's premium collection of bespoke wedding invitations, luxury stationery, custom card designs, and fine typography for weddings, events, and special moments."
+        keywords="wedding invitations, luxury bespoke invitations, custom wedding cards, premium stationery, Indian wedding cards, luxury invites, fine typography invitations, customized event stationery"
       />
       
       {/* Clean Bold Hero (Reflect Style) */}
