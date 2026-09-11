@@ -5,6 +5,7 @@ import { useCMS } from '../context/CMSContext';
 import WhatsAppButton from '../components/WhatsAppButton';
 import ProductCard from '../components/ProductCard';
 import { Plus, Minus, ChevronLeft } from 'lucide-react';
+import SEO from '../components/SEO';
 
 const Accordion = ({ title, content }: { title: string, content: string }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -40,6 +41,7 @@ const ProductDetail = () => {
   if (!product) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-brand-light">
+        <SEO title="Product Not Found" description="The requested invitation card could not be found." />
         <h2 className="text-4xl font-serif text-brand-dark mb-6">Not Found</h2>
         <Link to="/collections" className="border-b border-brand-dark pb-1 text-[10px] tracking-[0.2em] uppercase">
           Return to Collections
@@ -53,6 +55,11 @@ const ProductDetail = () => {
 
   return (
     <div className="bg-brand-light min-h-screen animate-fade-in pt-32 pb-24 px-6 md:px-12">
+      <SEO 
+        title={product.title} 
+        description={product.description || "View details of this bespoke invitation."}
+        image={product.gallery[0]}
+      />
       <div className="max-w-6xl mx-auto">
         
         <Link to="/collections" className="inline-flex items-center text-brand-dark/40 hover:text-brand-dark transition-colors mb-12 group text-[10px] uppercase tracking-[0.3em] font-medium">

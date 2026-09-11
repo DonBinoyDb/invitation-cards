@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useCMS } from '../context/CMSContext';
 import { Copy, Check } from 'lucide-react';
+import SEO from '../components/SEO';
 
 const Contact = () => {
   const { whatsappNumber } = useCMS();
@@ -24,6 +25,10 @@ const Contact = () => {
 
   return (
     <div className="min-h-screen pt-32 pb-24 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto">
+      <SEO 
+        title="Contact Us" 
+        description="Get in touch with Kalyanakath for your bespoke invitation and luxury stationery needs."
+      />
       <div className="text-center mb-16">
         <h1 className="text-4xl md:text-5xl font-serif font-light mb-6">Contact Us</h1>
         <p className="text-sm font-light tracking-wide text-brand-dark/70 uppercase">We would love to hear from you</p>

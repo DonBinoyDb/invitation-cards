@@ -2,6 +2,7 @@ import { useState, useMemo, useEffect } from 'react';
 import ProductCard from '../components/ProductCard';
 import { useProducts } from '../context/ProductContext';
 import { ChevronLeft, ChevronRight, Search } from 'lucide-react';
+import SEO from '../components/SEO';
 
 const ITEMS_PER_PAGE = 12;
 
@@ -56,6 +57,10 @@ const Collections = () => {
 
   return (
     <div className="bg-white min-h-screen pt-32 pb-32 px-6 md:px-12 font-sans text-brand-dark">
+      <SEO 
+        title="Collections" 
+        description="Explore our exquisite collections of bespoke invitations and luxury stationery."
+      />
       <div className="max-w-7xl mx-auto">
         
         {/* Header Area */}

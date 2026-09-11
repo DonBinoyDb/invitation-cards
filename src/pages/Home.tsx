@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import { useProducts } from '../context/ProductContext';
 import { useCMS } from '../context/CMSContext';
+import SEO from '../components/SEO';
 
 const SkeletonProductCard = () => (
   <div className="w-full relative animate-pulse">
@@ -74,6 +75,10 @@ const Home = () => {
 
   return (
     <div className="w-full bg-white font-sans text-brand-dark overflow-x-hidden">
+      <SEO 
+        title="Bespoke Invitations" 
+        description="Kalyanakath offers bespoke invitations, luxury stationery, and fine typography for your special moments."
+      />
       
       {/* Clean Bold Hero (Reflect Style) */}
       <section className="relative w-full px-4 sm:px-6 md:px-12 pt-28 pb-10 md:pt-32 md:pb-24 max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-8 md:gap-12 bg-white">
