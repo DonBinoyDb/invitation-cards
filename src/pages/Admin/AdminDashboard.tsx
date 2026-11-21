@@ -1,13 +1,16 @@
 import { useState } from 'react';
 import { Link, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { Package, MonitorPlay, LogOut, ArrowLeft, Menu, X, Phone } from 'lucide-react';
+import { useCMS } from '../../context/CMSContext';
+import { Package, MonitorPlay, LogOut, ArrowLeft, Menu, X, Phone, Wrench } from 'lucide-react';
 import ManageProducts from './ManageProducts';
 import ManageLandingPage from './ManageLandingPage';
 import ManageContact from './ManageContact';
+import ManageMaintenance from './ManageMaintenance';
 
 const AdminDashboard = () => {
   const { user, signOut } = useAuth();
+  const { isMaintenanceMode } = useCMS();
   const location = useLocation();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
@@ -65,6 +68,15 @@ const AdminDashboard = () => {
           <Link to="/admin/contact" className={navItemClass('/contact')} onClick={() => setIsSidebarOpen(false)}>
             <Phone size={18} /> Contact Details
           </Link>
+          <Link to="/admin/maintenance" className={navItemClass('/maintenance')} onClick={() => setIsSidebarOpen(false)}>
+            <Wrench size={18} />
+            <span className="flex-1">Maintenance Mode</span>
+            {isMaintenanceMode && (
+              <span className="text-[9px] bg-amber-400 text-black font-extrabold px-1.5 py-0.5 rounded tracking-wider uppercase ml-auto">
+                ON
+              </span>
+            )}
+          </Link>
         </nav>
         
         <div className="p-6 border-t border-gray-800">
@@ -95,8 +107,19 @@ const AdminDashboard = () => {
             {location.pathname.includes('/products') ? 'Product Management' : 
              location.pathname.includes('/landing') ? 'Landing Page CMS' : 
              location.pathname.includes('/contact') ? 'Contact Settings' : 
+             location.pathname.includes('/maintenance') ? 'Maintenance Mode Settings' : 
              'Dashboard Overview'}
           </h1>
+
+          {isMaintenanceMode && (
+            <Link 
+              to="/admin/maintenance" 
+              className="ml-auto hidden sm:flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-800 text-xs px-3.5 py-1.5 rounded-full font-bold hover:bg-amber-100 transition-colors"
+            >
+              <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+              Maintenance Mode Active
+            </Link>
+          )}
         </header>
         
         {/* Scrollable Content */}
@@ -107,6 +130,7 @@ const AdminDashboard = () => {
               <Route path="/products" element={<ManageProducts />} />
               <Route path="/landing" element={<ManageLandingPage />} />
               <Route path="/contact" element={<ManageContact />} />
+              <Route path="/maintenance" element={<ManageMaintenance />} />
             </Routes>
           </div>
         </div>
