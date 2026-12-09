@@ -12,6 +12,8 @@ const ManageProducts = () => {
   const [editingProductId, setEditingProductId] = useState<string | null>(null);
   const [productToDelete, setProductToDelete] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [visibilityFilter, setVisibilityFilter] = useState<'all' | 'visible' | 'hidden'>('all');
+  const [categoryFilter, setCategoryFilter] = useState('');
   const [saveMessage, setSaveMessage] = useState({ text: '', type: '' });
   
   // Form State
@@ -205,31 +207,38 @@ const ManageProducts = () => {
     }
   };
 
-  const filteredProducts = productsList.filter(p => p.title.toLowerCase().includes(searchQuery.toLowerCase()));
+  const visibleCount = productsList.filter(product => !product.hidden).length;
+  const visibilityTabs = [
+    { value: 'all', label: 'All products', count: productsList.length },
+    { value: 'visible', label: 'Visible', count: visibleCount },
+    { value: 'hidden', label: 'Hidden', count: productsList.length - visibleCount },
+  ] as const;
+  const catalogCategories = [...new Set([...categories, ...productsList.map(product => product.category)])];
+  const selectedCategory = catalogCategories.includes(categoryFilter) ? categoryFilter : '';
+  const query = searchQuery.trim().toLowerCase();
+  const filteredProducts = productsList.filter(product =>
+    (product.title.toLowerCase().includes(query) || product.category.toLowerCase().includes(query)) &&
+    (!selectedCategory || product.category === selectedCategory) &&
+    (visibilityFilter === 'all' || (visibilityFilter === 'hidden' ? product.hidden : !product.hidden))
+  );
 
   return (
     <div className="space-y-8">
       {saveMessage.text && (
-        <div className={`p-4 rounded-xl shadow-sm border font-bold text-sm flex items-center justify-center animate-fade-in-up ${saveMessage.type === 'success' ? 'bg-green-50 text-green-700 border-green-200' : 'bg-red-50 text-red-700 border-red-200'}`}>
+        <div role="status" className={`p-4 rounded-xl shadow-sm border font-bold text-sm flex items-center justify-center animate-fade-in-up ${saveMessage.type === 'success' ? 'bg-green-50 text-green-700 border-green-200' : 'bg-red-50 text-red-700 border-red-200'}`}>
           {saveMessage.text}
         </div>
       )}
-      {/* Header Actions */}
-      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-        <div className="relative flex-1 w-full max-w-xl">
-          <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-          <input 
-            type="text" 
-            placeholder="Search products..." 
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-dark/20 focus:border-brand-dark transition-all"
-          />
+      <div className="admin-inventory-heading">
+        <div>
+          <h2>Inventory Directory</h2>
+          <p>Manage invitations, pricing, and storefront visibility.</p>
         </div>
-        <div className="flex flex-wrap gap-3 w-full lg:w-auto">
+        <div className="admin-inventory-actions">
           <button 
             onClick={() => setIsManagingCategories(!isManagingCategories)}
-            className="flex-1 lg:flex-none flex items-center justify-center gap-2 font-bold text-xs px-6 py-3 uppercase tracking-widest rounded-lg transition-colors shadow-sm bg-gray-100 text-gray-700 hover:bg-gray-200"
+            className="admin-control"
+            aria-expanded={isManagingCategories}
           >
             <Layers size={16} /> Categories
           </button>
@@ -238,8 +247,8 @@ const ManageProducts = () => {
               if (isAdding) closeForm();
               else { setIsAdding(true); setEditingProductId(null); }
             }}
-            className={`flex-1 lg:flex-none flex items-center justify-center gap-2 font-bold text-xs px-6 py-3 uppercase tracking-widest rounded-lg transition-colors shadow-sm ${
-              isAdding && !editingProductId ? 'bg-red-50 text-red-600 hover:bg-red-100' : 'bg-brand-dark text-white hover:bg-black'
+            className={`admin-control ${
+              isAdding && !editingProductId ? 'admin-control-cancel' : 'admin-control-primary'
             }`}
           >
             {isAdding && !editingProductId ? <><X size={16} /> Cancel</> : <><Plus size={16} /> Add Product</>}
@@ -286,7 +295,7 @@ const ManageProducts = () => {
 
       {/* Product Form Modal (Add/Edit) */}
       {isAdding && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-start justify-center p-4 overflow-y-auto">
           <div className="bg-white w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden my-8 relative animate-fade-in-up">
             <div className="bg-gray-50 px-8 py-5 border-b border-gray-100 flex justify-between items-center sticky top-0 z-10">
               <h4 className="font-bold text-gray-800 uppercase tracking-wider text-sm flex items-center gap-2">
@@ -448,78 +457,86 @@ const ManageProducts = () => {
         </div>
       )}
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 lg:p-8">
-        <div className="flex justify-between items-center mb-6">
-          <h4 className="font-bold uppercase tracking-wider text-gray-800">Inventory Directory <span className="text-gray-400 font-normal ml-2">({filteredProducts.length} Items)</span></h4>
+      <section className="admin-catalog" aria-label="Inventory">
+        <div className="admin-catalog-tabs" role="group" aria-label="Filter by storefront visibility">
+          {visibilityTabs.map(tab => (
+            <button key={tab.value} type="button" aria-pressed={visibilityFilter === tab.value}
+              onClick={() => setVisibilityFilter(tab.value)}>
+              {tab.label} <span>{tab.count}</span>
+            </button>
+          ))}
         </div>
-        
+        <div className="admin-catalog-toolbar">
+          <div className="admin-catalog-search">
+            <Search size={17} aria-hidden="true" />
+            <input type="search" aria-label="Search inventory" placeholder="Search products..."
+              value={searchQuery} onChange={event => setSearchQuery(event.target.value)} />
+          </div>
+          <select aria-label="Filter by category" value={selectedCategory}
+            onChange={event => setCategoryFilter(event.target.value)}>
+            <option value="">All categories</option>
+            {catalogCategories.map(name => <option key={name} value={name}>{name}</option>)}
+          </select>
+          <p className="admin-result-count" role="status">{filteredProducts.length} items</p>
+        </div>
         {filteredProducts.length === 0 ? (
-          <div className="text-center py-12 text-gray-500">
-            <Package size={48} className="mx-auto text-gray-300 mb-4" />
-            <p className="text-lg">No products found matching your search.</p>
+          <div className="admin-catalog-empty">
+            <Package size={30} aria-hidden="true" />
+            <p>No products match your filters.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 lg:gap-6">
-            {filteredProducts.map(product => (
-              <div key={product.id} className={`group flex flex-col bg-white border rounded-xl overflow-hidden hover:shadow-xl transition-all duration-300 relative ${product.hidden ? 'border-dashed border-gray-300 opacity-60 grayscale' : 'border-gray-100'}`}>
-                
-                {/* Actions overlay */}
-                <div className="absolute top-2 right-2 flex flex-col gap-2 z-10">
-                  <button 
-                    onClick={(e) => { e.stopPropagation(); toggleVisibility(product.id); }}
-                    className={`p-2 rounded-full shadow-md backdrop-blur-sm transition-all ${product.hidden ? 'bg-red-500 text-white' : 'bg-white/90 text-gray-600 hover:text-brand-dark hover:bg-white'}`}
-                    title={product.hidden ? "Unhide Product" : "Hide Product"}
-                  >
-                    {product.hidden ? <EyeOff size={14} /> : <Eye size={14} />}
-                  </button>
-                  
-                  {!initialProducts.some(p => p.id === product.id) ? (
-                    <button 
-                      onClick={(e) => handleDeleteClick(e, product.id)}
-                      className="p-2 rounded-full shadow-md backdrop-blur-sm transition-all bg-white/90 text-red-500 hover:text-white hover:bg-red-500"
-                      title="Delete Product"
-                    >
-                      <Trash2 size={14} />
-                    </button>
-                  ) : (
-                    <button 
-                      disabled
-                      className="p-2 rounded-full shadow-md backdrop-blur-sm transition-all bg-white/90 text-gray-300 cursor-not-allowed"
-                      title="Base catalog products cannot be deleted. You can hide them instead."
-                    >
-                      <Trash2 size={14} />
-                    </button>
-                  )}
-                </div>
-
-                {/* Edit Click Target */}
-                <div 
-                  className="cursor-pointer flex-1 flex flex-col"
-                  onClick={() => openEditModal(product)}
-                >
-                  <div className="aspect-[3/4] bg-gray-100 overflow-hidden relative">
-                    <img src={product.image} alt={product.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                    {product.hidden && (
-                      <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                        <span className="bg-red-500 text-white text-xs font-bold px-3 py-1 uppercase tracking-widest rounded-full shadow-lg">Hidden</span>
+          <div className="admin-table-scroll" tabIndex={0} role="region" aria-label="Product list">
+            <table className="admin-product-table">
+              <thead>
+                <tr>
+                  <th scope="col">Product</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Price</th>
+                  <th scope="col">Visibility</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredProducts.map(product => (
+                  <tr key={product.id}>
+                    <th scope="row">
+                      <button type="button" className="admin-product-name" onClick={() => openEditModal(product)}>
+                        <img src={product.image} alt="" loading="lazy" decoding="async" />
+                        <span>{product.title}</span>
+                      </button>
+                    </th>
+                    <td>{product.category}</td>
+                    <td>?{product.price.toLocaleString('en-IN')}</td>
+                    <td>
+                      <span className="admin-product-status" data-hidden={Boolean(product.hidden)}>
+                        {product.hidden ? 'Hidden' : 'Visible'}
+                      </span>
+                    </td>
+                    <td>
+                      <div className="admin-row-actions">
+                        <button type="button" title="Edit product" aria-label={`Edit ${product.title}`}
+                          onClick={() => openEditModal(product)}><Edit size={15} /></button>
+                        <button type="button" title={product.hidden ? 'Unhide product' : 'Hide product'}
+                          aria-label={`${product.hidden ? 'Unhide' : 'Hide'} ${product.title}`}
+                          onClick={() => toggleVisibility(product.id)}>
+                          {product.hidden ? <EyeOff size={15} /> : <Eye size={15} />}
+                        </button>
+                        <button type="button" className="admin-delete-action"
+                          disabled={initialProducts.some(entry => entry.id === product.id)}
+                          title={initialProducts.some(entry => entry.id === product.id) ? 'Base catalog products can only be hidden' : 'Delete product'}
+                          aria-label={`Delete ${product.title}`}
+                          onClick={event => handleDeleteClick(event, product.id)}>
+                          <Trash2 size={15} />
+                        </button>
                       </div>
-                    )}
-                    {!product.hidden && (
-                      <div className="absolute top-2 left-2 bg-white/90 backdrop-blur-sm px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider text-brand-dark shadow-sm">
-                        {product.category}
-                      </div>
-                    )}
-                  </div>
-                  <div className="p-4 flex flex-col flex-1">
-                    <p className="font-bold text-gray-800 text-sm mb-1 line-clamp-1 group-hover:text-brand-dark transition-colors" title={product.title}>{product.title}</p>
-                    <p className="text-brand-gold font-bold mt-auto">₹{product.price.toLocaleString()}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         )}
-      </div>
+      </section>
 
       {/* Delete Confirmation Modal */}
       {productToDelete && (

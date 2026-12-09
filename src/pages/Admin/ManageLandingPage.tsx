@@ -61,7 +61,7 @@ const ManageLandingPage = () => {
   };
 
   return (
-    <div className="space-y-8 animate-fade-in-up">
+    <div className="admin-landing-layout">
       {/* Hero Section Texts */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
         <div className="bg-gray-50 px-8 py-5 border-b border-gray-100">
@@ -115,7 +115,7 @@ const ManageLandingPage = () => {
         
         <div className="p-8">
           {/* Add to section controls */}
-          <div className="flex flex-col md:flex-row gap-4 items-end mb-10 bg-gray-50 p-6 border border-gray-100 rounded-xl">
+          <div className="flex flex-col 2xl:flex-row gap-4 2xl:items-end mb-6 bg-gray-50 p-6 border border-gray-100 rounded-xl">
             <div className="flex-1 w-full">
               <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Select Product to Feature</label>
               <select 
@@ -143,13 +143,13 @@ const ManageLandingPage = () => {
             <button 
               onClick={handleAddProduct}
               disabled={!selectedProduct}
-              className="w-full md:w-auto bg-brand-dark text-white font-bold text-xs px-8 py-3 uppercase tracking-widest hover:bg-black transition-colors disabled:opacity-50 h-[50px] rounded-lg shadow-sm flex items-center justify-center gap-2"
+              className="w-full 2xl:w-auto bg-brand-dark text-white font-bold text-xs px-8 py-3 uppercase tracking-widest hover:bg-black transition-colors disabled:opacity-50 h-[50px] rounded-lg shadow-sm flex items-center justify-center gap-2"
             >
               <Plus size={16} /> Add to Section
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+          <div className="grid grid-cols-1 2xl:grid-cols-2 gap-4">
             {/* Our Collection List */}
             <div className="bg-gray-50 rounded-xl p-6 border border-gray-100">
               <h5 className="font-bold mb-6 uppercase text-sm tracking-wide flex items-center gap-2 text-brand-dark">

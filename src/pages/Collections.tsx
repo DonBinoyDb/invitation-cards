@@ -11,23 +11,23 @@ const Collections = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All Categories');
-  
+
   // Filter products based on search, category, and visibility
   const filteredProducts = useMemo(() => {
     return productsList.filter((product) => {
       if (product.hidden) return false;
-      
-      const matchesSearch = product.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+
+      const matchesSearch = product.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                             product.description.toLowerCase().includes(searchQuery.toLowerCase());
-      
+
       const matchesCategory = selectedCategory === 'All Categories' || product.category === selectedCategory;
-      
+
       return matchesSearch && matchesCategory;
     });
   }, [productsList, searchQuery, selectedCategory]);
 
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / ITEMS_PER_PAGE));
-  
+
   const currentProducts = useMemo(() => {
     const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
     return filteredProducts.slice(startIndex, startIndex + ITEMS_PER_PAGE);
@@ -56,51 +56,54 @@ const Collections = () => {
   const displayCategories = ['All Categories', ...activeCategories];
 
   return (
-    <div className="bg-white min-h-screen pt-32 pb-32 px-6 md:px-12 font-sans text-brand-dark">
-      <SEO 
-        title="Our Invitation Collections" 
+    <div className="atelier-page">
+      <SEO
+        title="Our Invitation Collections"
         description="Explore our exquisite collections of bespoke wedding invitations, modern minimalism cards, classic elegant designs, and luxury stationery crafted for your perfect day."
         keywords="wedding invitation collections, luxury card designs, elegant wedding cards, modern minimalism invitations, classic wedding stationery, custom invites, bespoke card gallery"
       />
-      <div className="max-w-7xl mx-auto">
-        
+      <div className="atelier-shell">
+
         {/* Header Area */}
-        <div className="mb-12 border-b-2 border-brand-dark pb-6">
-          <h1 className="font-sans font-black text-5xl md:text-6xl text-brand-dark tracking-tighter uppercase mb-2">
+        <div className="atelier-page-heading">
+          <p className="atelier-label">Wedding stationery</p>
+          <h1 className="atelier-page-title">
             Collections
           </h1>
-          <p className="text-gray-500 font-medium">
+          <p className="text-sm">
             Showing {filteredProducts.length} items
           </p>
         </div>
 
-        <div className="flex flex-col md:flex-row gap-12">
-          
+        <div className="catalog-layout">
+
           {/* Sidebar */}
-          <div className="w-full md:w-1/4 flex-shrink-0 md:sticky md:top-32 h-fit">
+          <div className="catalog-controls">
             {/* Search Bar */}
-            <div className="relative mb-8">
+            <div className="relative catalog-search">
               <input
                 type="text"
-                placeholder="Search products..."
+                placeholder="Search invitations"
+                aria-label="Search invitations"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full border-2 border-gray-200 p-4 pl-12 rounded-sm focus:border-brand-dark focus:outline-none transition-colors font-semibold"
+                className="w-full border bg-transparent py-3 pl-9 pr-2 text-xs"
               />
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={15} />
             </div>
-            
+
             {/* Categories */}
             <div>
-              <h3 className="font-bold text-lg uppercase tracking-wide mb-4">Categories</h3>
-              <ul className="space-y-3">
+              <h3 className="atelier-label sr-only">Categories</h3>
+              <ul className="catalog-categories">
                 {displayCategories.map(category => (
                   <li key={category}>
-                    <button 
+                    <button
                       onClick={() => setSelectedCategory(category)}
+                      aria-pressed={selectedCategory === category}
                       className={`text-left w-full text-sm font-medium transition-colors ${
-                        selectedCategory === category 
-                          ? 'text-brand-dark font-bold' 
+                        selectedCategory === category
+                          ? 'text-[var(--atelier-accent)] font-bold underline underline-offset-4'
                           : 'text-gray-500 hover:text-brand-dark'
                       }`}
                     >
@@ -111,10 +114,10 @@ const Collections = () => {
               </ul>
             </div>
           </div>
-          
+
           {/* Main Content Area */}
-          <div className="w-full md:w-3/4">
-            
+          <div className="min-w-0">
+
             {filteredProducts.length === 0 ? (
               <div className="text-center py-20">
                 <h3 className="text-2xl font-bold text-gray-400">No products found.</h3>
@@ -122,7 +125,7 @@ const Collections = () => {
               </div>
             ) : (
               <>
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-x-3 gap-y-8 md:gap-x-6 md:gap-y-12 mb-16">
+                <div className="catalog-grid mb-16">
                   {currentProducts.map((product) => (
                     <ProductCard key={product.id} {...product} />
                   ))}
@@ -130,15 +133,15 @@ const Collections = () => {
 
                 {/* Pagination */}
                 {totalPages > 1 && (
-                  <div className="flex justify-center items-center gap-4 text-sm font-bold">
-                    <button 
+                  <div className="flex justify-center items-center gap-2 text-sm font-bold">
+                    <button
                       onClick={() => handlePageChange(currentPage - 1)}
                       disabled={currentPage === 1}
-                      className="p-3 disabled:opacity-30 hover:bg-gray-100 transition-colors flex items-center rounded-sm border border-gray-200"
+                      className="p-3 disabled:opacity-30 hover:border-[var(--atelier-brass)] transition-colors flex items-center border border-[var(--atelier-line)]"
                     >
                       <ChevronLeft size={18} />
                     </button>
-                    
+
                     <div className="flex gap-2">
                       {Array.from({ length: totalPages }).map((_, idx) => {
                         const pageNumber = idx + 1;
@@ -152,9 +155,9 @@ const Collections = () => {
                               key={idx}
                               onClick={() => handlePageChange(pageNumber)}
                               className={`w-10 h-10 flex items-center justify-center transition-colors rounded-sm ${
-                                currentPage === pageNumber 
-                                  ? 'bg-brand-dark text-white' 
-                                  : 'bg-white border border-gray-200 hover:border-brand-dark text-brand-dark'
+                                currentPage === pageNumber
+                                  ? 'bg-[var(--atelier-accent)] text-[var(--atelier-ivory)]'
+                                  : 'border border-[var(--atelier-line)] hover:border-[var(--atelier-brass)]'
                               }`}
                             >
                               {pageNumber}
@@ -170,10 +173,10 @@ const Collections = () => {
                       })}
                     </div>
 
-                    <button 
+                    <button
                       onClick={() => handlePageChange(currentPage + 1)}
                       disabled={currentPage === totalPages}
-                      className="p-3 disabled:opacity-30 hover:bg-gray-100 transition-colors flex items-center rounded-sm border border-gray-200"
+                      className="p-3 disabled:opacity-30 hover:border-[var(--atelier-brass)] transition-colors flex items-center border border-[var(--atelier-line)]"
                     >
                       <ChevronRight size={18} />
                     </button>
@@ -182,7 +185,7 @@ const Collections = () => {
               </>
             )}
           </div>
-          
+
         </div>
       </div>
     </div>

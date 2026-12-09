@@ -10,8 +10,76 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+      #site-preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+        color: #181b1a;
+        background: #fff;
+        animation: preloader-exit 300ms 4s both;
+      }
+      #site-preloader[data-ready] { animation-delay: 550ms; }
+      #site-preloader .preloader-content { display: grid; justify-items: center; gap: 24px; }
+      #site-preloader .preloader-brand {
+        font: 700 29px/1 Inter, system-ui, sans-serif;
+        letter-spacing: -.07em;
+        animation: preloader-brand-in 420ms 120ms both;
+      }
+      #site-preloader .preloader-envelope {
+        position: relative;
+        width: 78px;
+        height: 50px;
+        border-radius: 5px;
+        background: #e5eee7;
+        perspective: 160px;
+      }
+      #site-preloader .preloader-paper {
+        position: absolute;
+        inset: 5px 13px 2px;
+        border: 1px solid #d1ded4;
+        border-radius: 4px;
+        background: repeating-linear-gradient(#a3b7a9 0 1px, transparent 1px 6px) center 9px / 19px 14px no-repeat, white;
+        animation: preloader-paper-out 450ms 180ms both;
+      }
+      #site-preloader .preloader-pocket, #site-preloader .preloader-flap {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+      }
+      #site-preloader .preloader-pocket {
+        background: linear-gradient(147deg, #dee9e1 0 50%, #ceddd3 50% 51%, #d8e5dc 51%);
+        clip-path: polygon(0 0, 50% 53%, 100% 0, 100% 100%, 0 100%);
+      }
+      #site-preloader .preloader-flap {
+        background: #cfdfd4;
+        clip-path: polygon(0 0, 100% 0, 50% 62%);
+        transform-origin: top;
+        animation: preloader-open 430ms both;
+      }
+      @keyframes preloader-open { to { transform: rotateX(175deg); } }
+      @keyframes preloader-paper-out { to { transform: translateY(-20px); } }
+      @keyframes preloader-brand-in { from { opacity: 0; transform: translateY(6px); } }
+      @keyframes preloader-exit { to { opacity: 0; visibility: hidden; } }
+      body:has(#root :focus-visible) #site-preloader { display: none; }
+      @media (prefers-reduced-motion: reduce) { #site-preloader { display: none; } }
+    </style>
+    <noscript><style>#site-preloader { display: none; }</style></noscript>
   </head>
   <body>
+    <div id="site-preloader" aria-hidden="true">
+      <div class="preloader-content">
+        <div class="preloader-envelope">
+          <div class="preloader-flap"></div>
+          <div class="preloader-paper"></div>
+          <div class="preloader-pocket"></div>
+        </div>
+        <div class="preloader-brand">Kalyanakath</div>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

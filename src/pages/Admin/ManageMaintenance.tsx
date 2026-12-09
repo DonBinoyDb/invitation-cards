@@ -274,38 +274,37 @@ const ManageMaintenance = () => {
       </div>
 
       {/* --- VIP EMERGENCY ACCESS CARD (Temporary & Enable/Disable) --- */}
-      <div className={`rounded-xl shadow-lg border overflow-hidden relative transition-all ${
+      <div className={`rounded-xl border overflow-hidden relative transition-all ${
         isActuallyActive 
-          ? 'bg-gradient-to-br from-neutral-900 via-neutral-900 to-black text-white border-brand-gold/40' 
-          : 'bg-gradient-to-br from-neutral-900 to-neutral-950 text-white/80 border-gray-800'
+          ? 'bg-white border-emerald-200'
+          : 'bg-white border-gray-200'
       }`}>
-        <div className="absolute top-0 right-0 w-80 h-80 bg-brand-gold/10 rounded-full blur-3xl pointer-events-none"></div>
 
         {/* Card Header with Status Badge & Main Enable/Disable Toggle */}
-        <div className="px-8 py-5 border-b border-white/10 flex flex-wrap items-center justify-between gap-4 relative z-10">
+        <div className="px-8 py-5 border-b border-gray-200 flex flex-wrap items-center justify-between gap-4 relative z-10">
           <div className="flex items-center gap-3">
             <div className={`p-2.5 rounded-lg border ${
               isActuallyActive 
-                ? 'bg-brand-gold/20 text-brand-gold border-brand-gold/40' 
-                : 'bg-gray-800 text-gray-400 border-gray-700'
+                ? 'bg-emerald-50 text-emerald-800 border-emerald-300/40'
+                : 'bg-gray-100 text-gray-600 border-gray-200'
             }`}>
               <KeyRound size={20} />
             </div>
             <div>
-              <div className="flex items-center gap-2.5">
-                <h4 className="font-bold text-white text-base tracking-wide">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h4 className="font-bold text-gray-900 text-base tracking-wide">
                   Emergency VIP Customer Access Link
                 </h4>
                 <span className={`text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1.5 ${
                   isActuallyActive 
-                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' 
-                    : 'bg-red-500/20 text-red-300 border border-red-500/40'
+                    ? 'bg-emerald-500/20 text-emerald-800 border border-emerald-500/40'
+                    : 'bg-red-500/20 text-red-700 border border-red-500/40'
                 }`}>
                   <span className={`w-1.5 h-1.5 rounded-full ${isActuallyActive ? 'bg-emerald-400 animate-pulse' : 'bg-red-400'}`}></span>
                   {isActuallyActive ? 'LINK ACTIVE' : 'LINK DISABLED'}
                 </span>
               </div>
-              <p className="text-xs text-white/60 mt-1">
+              <p className="text-xs text-gray-600 mt-1">
                 {isActuallyActive 
                   ? 'Customers with this special link can view products. If disabled, they will see the Under Maintenance screen like regular users.' 
                   : 'Currently DISABLED: Anyone opening this link will see the Under Maintenance screen.'}
@@ -333,20 +332,20 @@ const ManageMaintenance = () => {
         <div className="p-8 space-y-6 relative z-10">
           
           {/* Temporary Duration & Expiry Controls */}
-          <div className="p-5 bg-white/5 rounded-xl border border-white/10 space-y-4">
+          <div className="p-5 bg-gray-50 rounded-xl border border-gray-200 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-brand-gold flex items-center gap-1.5">
+                <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
                   <Hourglass size={15} /> Temporary Duration (Auto-Expiry)
                 </span>
-                <p className="text-xs text-white/60 mt-0.5">
+                <p className="text-xs text-gray-600 mt-0.5">
                   Set how long this emergency link remains active before expiring automatically.
                 </p>
               </div>
 
               {localVipExpiresAt && isActuallyActive && (
-                <div className="flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 text-amber-300 px-3 py-1.5 rounded-md text-xs font-medium">
-                  <Clock size={13} className="text-amber-400 shrink-0" />
+                <div className="flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 text-amber-800 px-3 py-1.5 rounded-md text-xs font-medium">
+                  <Clock size={13} className="text-amber-700 shrink-0" />
                   <span>Expires at: <strong>{formattedExpiryTime}</strong></span>
                 </div>
               )}
@@ -359,8 +358,8 @@ const ManageMaintenance = () => {
                 onClick={() => handleSetTemporaryDuration('1h')}
                 className={`py-2 px-3 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all border ${
                   selectedDuration === '1h' && isActuallyActive
-                    ? 'bg-brand-gold text-black border-brand-gold font-bold shadow-md'
-                    : 'bg-white/5 hover:bg-white/10 text-white/80 border-white/10'
+                    ? 'bg-emerald-100 text-black border-emerald-300 font-bold shadow-md'
+                    : 'bg-gray-50 hover:bg-gray-100 text-gray-700 border-gray-200'
                 }`}
               >
                 1 Hour
@@ -370,8 +369,8 @@ const ManageMaintenance = () => {
                 onClick={() => handleSetTemporaryDuration('4h')}
                 className={`py-2 px-3 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all border ${
                   selectedDuration === '4h' && isActuallyActive
-                    ? 'bg-brand-gold text-black border-brand-gold font-bold shadow-md'
-                    : 'bg-white/5 hover:bg-white/10 text-white/80 border-white/10'
+                    ? 'bg-emerald-100 text-black border-emerald-300 font-bold shadow-md'
+                    : 'bg-gray-50 hover:bg-gray-100 text-gray-700 border-gray-200'
                 }`}
               >
                 4 Hours
@@ -381,8 +380,8 @@ const ManageMaintenance = () => {
                 onClick={() => handleSetTemporaryDuration('24h')}
                 className={`py-2 px-3 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all border ${
                   selectedDuration === '24h' && isActuallyActive
-                    ? 'bg-brand-gold text-black border-brand-gold font-bold shadow-md'
-                    : 'bg-white/5 hover:bg-white/10 text-white/80 border-white/10'
+                    ? 'bg-emerald-100 text-black border-emerald-300 font-bold shadow-md'
+                    : 'bg-gray-50 hover:bg-gray-100 text-gray-700 border-gray-200'
                 }`}
               >
                 24 Hours
@@ -392,8 +391,8 @@ const ManageMaintenance = () => {
                 onClick={() => handleSetTemporaryDuration('manual')}
                 className={`py-2 px-3 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all border ${
                   (selectedDuration === 'manual' || !localVipExpiresAt) && isActuallyActive
-                    ? 'bg-brand-gold text-black border-brand-gold font-bold shadow-md'
-                    : 'bg-white/5 hover:bg-white/10 text-white/80 border-white/10'
+                    ? 'bg-emerald-100 text-black border-emerald-300 font-bold shadow-md'
+                    : 'bg-gray-50 hover:bg-gray-100 text-gray-700 border-gray-200'
                 }`}
               >
                 No Auto-Expiry
@@ -404,7 +403,7 @@ const ManageMaintenance = () => {
           {/* Secret Key Input & Regenerate */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
             <div className="md:col-span-2">
-              <label className="block text-xs font-bold text-brand-gold uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-emerald-800 uppercase tracking-wider mb-2">
                 VIP Access Passcode Key
               </label>
               <div className="relative">
@@ -413,10 +412,10 @@ const ManageMaintenance = () => {
                   value={localVipKey}
                   onChange={(e) => setLocalVipKey(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, ''))}
                   placeholder="kalyanakath-vip"
-                  className="w-full p-3.5 bg-black/60 border border-white/20 rounded-lg text-white font-mono text-sm focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold"
+                  className="w-full p-3.5 bg-gray-50 border border-gray-200 rounded-lg text-gray-900 font-mono text-sm focus:outline-none focus:border-emerald-300 focus:ring-1 focus:ring-emerald-400"
                 />
               </div>
-              <p className="text-[11px] text-white/50 mt-1.5">
+              <p className="text-[11px] text-gray-600 mt-1.5">
                 Allowed: lowercase letters, numbers, and hyphens. Changing or regenerating immediately revokes old links.
               </p>
             </div>
@@ -425,17 +424,17 @@ const ManageMaintenance = () => {
               <button
                 type="button"
                 onClick={handleGenerateRandomKey}
-                className="flex-1 p-3.5 bg-white/10 hover:bg-white/20 text-white rounded-lg text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 border border-white/10"
+                className="flex-1 p-3.5 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 border border-gray-200"
                 title="Generates a new key and invalidates previous customer links"
               >
-                <RefreshCw size={13} className="text-brand-gold" />
+                <RefreshCw size={13} className="text-emerald-800" />
                 New Key
               </button>
               {isActuallyActive && (
                 <button
                   type="button"
                   onClick={handleDisableVipImmediately}
-                  className="p-3.5 bg-red-600/20 hover:bg-red-600/30 text-red-300 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors border border-red-500/30"
+                  className="p-3.5 bg-red-600/20 hover:bg-red-600/30 text-red-700 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors border border-red-500/30"
                   title="Immediately disable customer access"
                 >
                   Disable
@@ -448,23 +447,23 @@ const ManageMaintenance = () => {
           <div className="space-y-4 pt-2">
             {/* Collections Link */}
             <div>
-              <label className="block text-xs font-bold text-white/80 uppercase tracking-wider mb-1.5 flex items-center justify-between">
+              <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5 flex items-center justify-between">
                 <span>Collections Link (Direct to Products)</span>
-                <span className="text-[10px] text-brand-gold font-normal">Recommended &mdash; opens catalogue</span>
+                <span className="text-[10px] text-emerald-800 font-normal">Recommended &mdash; opens catalogue</span>
               </label>
               <div className="flex flex-col sm:flex-row items-stretch gap-2">
                 <input 
                   type="text" 
                   readOnly 
                   value={vipCollectionsUrl} 
-                  className={`flex-1 p-3 bg-black/80 border rounded-lg text-xs font-mono select-all ${
-                    isActuallyActive ? 'border-brand-gold/40 text-brand-gold/90' : 'border-white/15 text-white/40'
+                  className={`flex-1 p-3 bg-gray-50 border rounded-lg text-xs font-mono select-all ${
+                    isActuallyActive ? 'border-emerald-300/40 text-emerald-800/90' : 'border-gray-200 text-gray-600'
                   }`}
                 />
                 <button
                   type="button"
                   onClick={() => copyToClipboard(vipCollectionsUrl, 'collections')}
-                  className="px-5 py-3 bg-brand-gold text-black hover:bg-amber-400 font-bold text-xs uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center gap-1.5 shrink-0 shadow-md"
+                  className="px-5 py-3 bg-emerald-100 text-black hover:bg-amber-400 font-bold text-xs uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center gap-1.5 shrink-0 shadow-md"
                 >
                   {copiedLink === 'collections' ? <Check size={14} /> : <Copy size={14} />}
                   {copiedLink === 'collections' ? 'Copied Link!' : 'Copy Link'}
@@ -473,7 +472,7 @@ const ManageMaintenance = () => {
                   href={vipCollectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-3 bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center gap-1.5 shrink-0 border border-white/10"
+                  className="px-4 py-3 bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-xs uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center gap-1.5 shrink-0 border border-gray-200"
                   title="Test link in new tab"
                 >
                   <ExternalLink size={14} />
@@ -484,21 +483,21 @@ const ManageMaintenance = () => {
 
             {/* Home Link */}
             <div>
-              <label className="block text-xs font-bold text-white/80 uppercase tracking-wider mb-1.5 flex items-center justify-between">
+              <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5 flex items-center justify-between">
                 <span>Home Page VIP Link</span>
-                <span className="text-[10px] text-white/50 font-normal">Opens full home page</span>
+                <span className="text-[10px] text-gray-600 font-normal">Opens full home page</span>
               </label>
               <div className="flex flex-col sm:flex-row items-stretch gap-2">
                 <input 
                   type="text" 
                   readOnly 
                   value={vipHomeUrl} 
-                  className="flex-1 p-3 bg-black/80 border border-white/15 rounded-lg text-xs font-mono text-white/70 select-all"
+                  className="flex-1 p-3 bg-gray-50 border border-gray-200 rounded-lg text-xs font-mono text-gray-700 select-all"
                 />
                 <button
                   type="button"
                   onClick={() => copyToClipboard(vipHomeUrl, 'home')}
-                  className="px-5 py-3 bg-white/15 text-white hover:bg-white/25 font-bold text-xs uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center gap-1.5 shrink-0 border border-white/15"
+                  className="px-5 py-3 bg-gray-100 text-gray-800 hover:bg-gray-200 font-bold text-xs uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center gap-1.5 shrink-0 border border-gray-200"
                 >
                   {copiedLink === 'home' ? <Check size={14} /> : <Copy size={14} />}
                   {copiedLink === 'home' ? 'Copied!' : 'Copy Link'}
@@ -507,7 +506,7 @@ const ManageMaintenance = () => {
                   href={vipHomeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-3 bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center gap-1.5 shrink-0 border border-white/10"
+                  className="px-4 py-3 bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-xs uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center gap-1.5 shrink-0 border border-gray-200"
                   title="Test link in new tab"
                 >
                   <ExternalLink size={14} />
@@ -517,10 +516,10 @@ const ManageMaintenance = () => {
             </div>
 
             {/* Quick Share to WhatsApp */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
-              <div className="text-xs text-white/60">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-gray-200">
+              <div className="text-xs text-gray-600">
                 {!isActuallyActive ? (
-                  <span className="text-red-300 font-medium flex items-center gap-1.5">
+                  <span className="text-red-700 font-medium flex items-center gap-1.5">
                     <Ban size={13} /> Link is currently DISABLED. Enable it before sharing with clients.
                   </span>
                 ) : (

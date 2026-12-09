@@ -54,24 +54,24 @@ const ProductDetail = () => {
   const whatsappMessage = `Hi Kalyanakath. I am interested in the "${product.title}" (Quantity: ${quantity}).`;
 
   return (
-    <div className="bg-brand-light min-h-screen animate-fade-in pt-32 pb-24 px-6 md:px-12">
+    <div className="atelier-page">
       <SEO 
         title={product.title} 
         description={product.description || "View details of this bespoke invitation."}
         image={product.gallery[0]}
       />
-      <div className="max-w-6xl mx-auto">
+      <div className="atelier-shell">
         
-        <Link to="/collections" className="inline-flex items-center text-brand-dark/40 hover:text-brand-dark transition-colors mb-12 group text-[10px] uppercase tracking-[0.3em] font-medium">
+        <Link to="/collections" className="atelier-link mb-9 group">
           <ChevronLeft className="group-hover:-translate-x-1 transition-transform mr-2" size={14} />
           Back to Collections
         </Link>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20 items-start mb-32">
+        <div className="product-layout mb-20">
           
           {/* Left: Image Gallery */}
-          <div className="lg:col-span-7 space-y-4">
-            <div className="aspect-[4/5] w-full bg-[#f5f5f5] rounded-sm overflow-hidden border border-brand-dark/5">
+          <div className="product-gallery space-y-4">
+            <div className="aspect-[4/5] w-full bg-[var(--atelier-paper)] overflow-hidden border border-[var(--atelier-line)]">
               <img 
                 src={product.gallery[activeImage]} 
                 alt={product.title} 
@@ -93,12 +93,12 @@ const ProductDetail = () => {
           </div>
 
           {/* Right: Info */}
-          <div className="lg:col-span-5 lg:sticky lg:top-32">
+          <div className="atelier-panel product-information">
             <div className="mb-10">
-              <p className="text-[10px] tracking-[0.4em] uppercase text-brand-dark/50 mb-4 font-medium">
+              <p className="atelier-label mb-4">
                 {product.category} Collection
               </p>
-              <h1 className="text-4xl md:text-5xl font-serif text-brand-dark leading-[1.1] mb-6 tracking-tight">
+              <h1 className="atelier-page-title mb-6 break-words">
                 {product.title}
               </h1>
               
@@ -167,7 +167,7 @@ const ProductDetail = () => {
                 <WhatsAppButton 
                   phoneNumber={whatsappNumber} 
                   message={whatsappMessage}
-                  className="w-full py-5 rounded-sm"
+                  className="atelier-button w-full! justify-center"
                 />
               )}
               {showError && !quantity && (

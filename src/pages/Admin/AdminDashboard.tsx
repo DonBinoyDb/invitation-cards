@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Link, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { Link, NavLink, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useCMS } from '../../context/CMSContext';
-import { Package, MonitorPlay, LogOut, ArrowLeft, Menu, X, Phone, Wrench } from 'lucide-react';
+import { Package, MonitorPlay, LogOut, ArrowUpRight, Menu, X, Phone, Wrench } from 'lucide-react';
 import ManageProducts from './ManageProducts';
 import ManageLandingPage from './ManageLandingPage';
 import ManageContact from './ManageContact';
@@ -18,57 +18,46 @@ const AdminDashboard = () => {
     return <Navigate to="/signin" replace />;
   }
 
-  const navItemClass = (path: string) => {
-    const isActive = location.pathname.includes(path);
-    return `flex items-center gap-3 px-6 py-4 text-sm font-medium transition-all ${
-      isActive 
-        ? 'bg-brand-dark/10 text-white border-r-4 border-brand-gold' 
-        : 'text-gray-400 hover:bg-brand-dark/5 hover:text-white'
-    }`;
-  };
-
   return (
-    <div className="flex h-screen bg-[#f8f9fa] overflow-hidden font-sans relative">
+    <div className="admin-workspace flex h-dvh overflow-hidden relative">
       
       {/* Mobile overlay */}
       {isSidebarOpen && (
         <div 
-          className="fixed inset-0 bg-black/50 z-20 lg:hidden"
+          className="fixed inset-0 bg-black/25 backdrop-blur-[2px] z-20 lg:hidden"
           onClick={() => setIsSidebarOpen(false)}
         />
       )}
 
       {/* Sidebar */}
-      <div className={`fixed lg:static inset-y-0 left-0 w-72 bg-[#1a1a1a] flex flex-col shadow-2xl z-30 transform transition-transform duration-300 ease-in-out ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
-        <div className="p-8 pb-6 border-b border-gray-800 flex justify-between items-start">
+      <aside id="admin-navigation" className={`admin-sidebar fixed lg:static inset-y-0 left-0 flex flex-col z-30 transform transition-transform duration-300 ease-in-out ${isSidebarOpen ? 'translate-x-0' : 'invisible -translate-x-full lg:visible lg:translate-x-0'}`}>
+        <div className="admin-sidebar-header flex justify-between items-start">
           <div>
-            <Link to="/" className="inline-block text-gray-400 hover:text-white mb-6 text-xs flex items-center gap-2 transition-colors">
-              <ArrowLeft size={14} /> Back to Website
-            </Link>
-            <h2 className="text-2xl font-black uppercase tracking-tight text-white leading-none">
+            <h2 className="atelier-wordmark">
               Kalyanakath
             </h2>
-            <p className="text-xs text-brand-gold mt-2 font-bold tracking-widest uppercase">Admin Portal</p>
+            <p className="atelier-label mt-2">Admin Portal</p>
           </div>
           <button 
-            className="lg:hidden text-gray-400 hover:text-white"
+            className="lg:hidden p-1"
             onClick={() => setIsSidebarOpen(false)}
+            aria-label="Close admin navigation"
           >
             <X size={24} />
           </button>
         </div>
         
-        <nav className="flex-1 py-6 flex flex-col">
-          <Link to="/admin/products" className={navItemClass('/products')} onClick={() => setIsSidebarOpen(false)}>
+        <nav className="admin-nav flex-1" aria-label="Admin navigation">
+          <NavLink to="/admin/products" className="admin-nav-item" end onClick={() => setIsSidebarOpen(false)}>
             <Package size={18} /> Manage Products
-          </Link>
-          <Link to="/admin/landing" className={navItemClass('/landing')} onClick={() => setIsSidebarOpen(false)}>
+          </NavLink>
+          <NavLink to="/admin/landing" className="admin-nav-item" end onClick={() => setIsSidebarOpen(false)}>
             <MonitorPlay size={18} /> Landing Page Content
-          </Link>
-          <Link to="/admin/contact" className={navItemClass('/contact')} onClick={() => setIsSidebarOpen(false)}>
+          </NavLink>
+          <NavLink to="/admin/contact" className="admin-nav-item" end onClick={() => setIsSidebarOpen(false)}>
             <Phone size={18} /> Contact Details
-          </Link>
-          <Link to="/admin/maintenance" className={navItemClass('/maintenance')} onClick={() => setIsSidebarOpen(false)}>
+          </NavLink>
+          <NavLink to="/admin/maintenance" className="admin-nav-item" end onClick={() => setIsSidebarOpen(false)}>
             <Wrench size={18} />
             <span className="flex-1">Maintenance Mode</span>
             {isMaintenanceMode && (
@@ -76,34 +65,40 @@ const AdminDashboard = () => {
                 ON
               </span>
             )}
-          </Link>
+          </NavLink>
         </nav>
         
-        <div className="p-6 border-t border-gray-800">
+        <div className="admin-account">
+          <Link to="/" className="admin-nav-item admin-storefront-link">
+            <ArrowUpRight size={18} /> Back to Website
+          </Link>
           <div className="mb-4">
             <p className="text-xs text-gray-500 uppercase tracking-wider font-bold mb-1">Logged in as</p>
-            <p className="text-white text-sm font-medium">{user.username}</p>
+            <p className="text-sm font-semibold break-words">{user.username}</p>
           </div>
           <button 
             onClick={signOut}
-            className="flex items-center gap-2 w-full px-4 py-3 text-xs font-bold text-red-400 hover:bg-red-500/10 rounded-lg transition-colors uppercase tracking-wider"
+            className="admin-signout flex items-center gap-2 w-full"
           >
             <LogOut size={16} /> Sign Out
           </button>
         </div>
-      </div>
+      </aside>
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col h-screen overflow-hidden">
+      <div className="flex-1 min-w-0 flex flex-col overflow-hidden">
         {/* Top Header */}
-        <header className="bg-white h-20 border-b border-gray-200 flex items-center px-6 lg:px-10 shrink-0 shadow-sm z-10 gap-4">
+        <header className="admin-topbar flex items-center px-4 sm:px-6 lg:px-10 shrink-0 z-10 gap-4">
           <button 
             className="lg:hidden text-gray-600 hover:text-brand-dark p-2 -ml-2"
             onClick={() => setIsSidebarOpen(true)}
+            aria-label="Open admin navigation"
+            aria-controls="admin-navigation"
+            aria-expanded={isSidebarOpen}
           >
             <Menu size={24} />
           </button>
-          <h1 className="text-lg lg:text-xl font-bold text-gray-800">
+          <h1 className="admin-page-title">
             {location.pathname.includes('/products') ? 'Product Management' : 
              location.pathname.includes('/landing') ? 'Landing Page CMS' : 
              location.pathname.includes('/contact') ? 'Contact Settings' : 
@@ -123,8 +118,8 @@ const AdminDashboard = () => {
         </header>
         
         {/* Scrollable Content */}
-        <div className="flex-1 overflow-y-auto p-4 lg:p-10 bg-[#f8f9fa]">
-          <div className="max-w-6xl mx-auto">
+        <main className="admin-content flex-1 overflow-y-auto">
+          <div className="admin-page-inner">
             <Routes>
               <Route path="/" element={<Navigate to="/admin/products" replace />} />
               <Route path="/products" element={<ManageProducts />} />
@@ -133,7 +128,7 @@ const AdminDashboard = () => {
               <Route path="/maintenance" element={<ManageMaintenance />} />
             </Routes>
           </div>
-        </div>
+        </main>
       </div>
     </div>
   );
