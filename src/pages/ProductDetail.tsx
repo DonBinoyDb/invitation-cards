@@ -53,6 +53,33 @@ const ProductDetail = () => {
   const similarProducts = productsList.filter(p => p.category === product.category && p.id !== product.id && !p.hidden).slice(0, 4);
   const whatsappMessage = `Hi Kalyanakath. I am interested in the "${product.title}" (Quantity: ${quantity}).`;
 
+  const enquiryAction = (
+    <>
+      {!quantity ? (
+        <button
+          onClick={() => setShowError(true)}
+          className="w-full py-5 rounded-sm inline-flex items-center justify-center bg-brand-dark/20 text-brand-dark/40 text-[11px] tracking-[0.3em] uppercase font-medium cursor-not-allowed transition-colors"
+        >
+          Enquire on WhatsApp
+        </button>
+      ) : (
+        <WhatsAppButton
+          phoneNumber={whatsappNumber}
+          message={whatsappMessage}
+          className="atelier-button w-full! justify-center"
+        />
+      )}
+      {showError && !quantity && (
+        <p role="alert" className="text-red-500 text-[10px] mt-4 tracking-widest uppercase text-center font-medium animate-fade-in">
+          Please select a quantity
+        </p>
+      )}
+      <p className="text-[10px] text-brand-dark/40 mt-6 tracking-widest uppercase text-center font-medium">
+        No payment required at this stage
+      </p>
+    </>
+  );
+
   return (
     <div className="atelier-page">
       <SEO 
@@ -101,6 +128,7 @@ const ProductDetail = () => {
               <h1 className="atelier-page-title mb-6 break-words">
                 {product.title}
               </h1>
+              <div className="product-enquiry-mobile">{enquiryAction}</div>
               
               <div className="flex items-center gap-4 border-b border-brand-dark/10 pb-8">
                 <p className="text-2xl text-brand-dark font-sans font-medium tracking-wide">
@@ -155,30 +183,7 @@ const ProductDetail = () => {
               <Accordion title="What's Included" content={product.details.includes} />
             </div>
 
-            <div className="pt-2">
-              {!quantity ? (
-                <button 
-                  onClick={() => setShowError(true)}
-                  className="w-full py-5 rounded-sm inline-flex items-center justify-center bg-brand-dark/20 text-brand-dark/40 text-[11px] tracking-[0.3em] uppercase font-medium cursor-not-allowed transition-colors"
-                >
-                  Enquire on WhatsApp
-                </button>
-              ) : (
-                <WhatsAppButton 
-                  phoneNumber={whatsappNumber} 
-                  message={whatsappMessage}
-                  className="atelier-button w-full! justify-center"
-                />
-              )}
-              {showError && !quantity && (
-                <p className="text-red-500 text-[10px] mt-4 tracking-widest uppercase text-center font-medium animate-fade-in">
-                  Please select a quantity
-                </p>
-              )}
-              <p className="text-[10px] text-brand-dark/40 mt-6 tracking-widest uppercase text-center font-medium">
-                No payment required at this stage
-              </p>
-            </div>
+            <div className="product-enquiry-desktop pt-2">{enquiryAction}</div>
           </div>
         </div>
 
