@@ -10,6 +10,7 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+/card-originals/
 *.local
 .env
 # Editor directories and files

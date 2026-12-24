@@ -50,7 +50,22 @@ export const ProductProvider: React.FC<{ children: React.ReactNode }> = ({ child
     for (const dbP of dbProducts) {
       const index = mergedProducts.findIndex(p => p.id === dbP.id);
       if (index !== -1) {
-         mergedProducts[index] = dbP; // Override hardcoded with DB version
+         const local = mergedProducts[index];
+         // Retire only the two saved galleries that predate the renamed cards.
+         // Keep other database fields and allow subsequent gallery uploads.
+         const legacyHydrangea = dbP.id === 'hydrangea-bliss'
+           && dbP.image.startsWith('data:image/webp;base64,UklGRqZFAQB')
+           && dbP.gallery?.length === 3
+           && dbP.gallery[0].startsWith('data:image/webp;base64,UklGRmJ1AQB')
+           && dbP.gallery[1].startsWith('data:image/webp;base64,UklGRoRUAgB')
+           && dbP.gallery[2] === dbP.image;
+         const legacyMarble = dbP.id === 'serene-marble'
+           && dbP.image === local.image
+           && dbP.gallery?.length === 2
+           && dbP.gallery.every((url, i) => url === local.gallery[i + 1]);
+         mergedProducts[index] = legacyHydrangea || legacyMarble
+           ? { ...dbP, image: local.image, gallery: local.gallery }
+           : dbP;
       } else {
          mergedProducts.unshift(dbP); // New product from DB, add to top
       }

@@ -818,10 +818,11 @@ export const products: Product[] = [
     "title": "Hydrangea Bliss",
     "category": "Wedding",
     "price": 2550,
-    "image": "https://picsum.photos/seed/hydrangea-bliss/600/600",
+    "image": "/images/HYDRANGE BLISS/1.jpg",
     "gallery": [
-      "https://picsum.photos/seed/hydrangea-bliss/600/600",
-      "https://picsum.photos/seed/hydrangea-bliss-1/600/600"
+      "/images/HYDRANGE BLISS/1.jpg",
+      "/images/HYDRANGE BLISS/2.jpg",
+      "/images/HYDRANGE BLISS/3.jpg"
     ],
     "description": "A beautiful Hydrangea Bliss invitation card.",
     "details": {
@@ -908,10 +909,11 @@ export const products: Product[] = [
     "title": "Kraft and Cream",
     "category": "Wedding",
     "price": 2200,
-    "image": "/images/Kraft and cream/1.jpg",
+    "image": "/images/KRAFT AND CREAM 2,200.00/10.jpg",
     "gallery": [
-      "/images/Kraft and cream/1.jpg",
-      "/images/Kraft and cream/2.jpg"
+      "/images/KRAFT AND CREAM 2,200.00/10.jpg",
+      "/images/KRAFT AND CREAM 2,200.00/35.jpg",
+      "/images/KRAFT AND CREAM 2,200.00/9.jpg"
     ],
     "description": "A beautiful Kraft and Cream invitation card.",
     "details": {
@@ -925,10 +927,11 @@ export const products: Product[] = [
     "title": "Kraft and Cream",
     "category": "Wedding",
     "price": 2300,
-    "image": "/images/Kraft and cream/1.jpg",
+    "image": "/images/KRAFT and CREAM 2,350.00/11.jpg",
     "gallery": [
-      "/images/Kraft and cream/1.jpg",
-      "/images/Kraft and cream/2.jpg"
+      "/images/KRAFT and CREAM 2,350.00/11.jpg",
+      "/images/KRAFT and CREAM 2,350.00/12.jpg",
+      "/images/KRAFT and CREAM 2,350.00/13.jpg"
     ],
     "description": "A beautiful Kraft and Cream invitation card.",
     "details": {
@@ -1090,7 +1093,7 @@ export const products: Product[] = [
     "gallery": [
       "/images/mangalyam/1.jpg",
       "/images/mangalyam/2.jpg",
-      "/images/mangalyam/Untitled.jpg"
+      "/images/mangalyam/3.jpg"
     ],
     "description": "A beautiful Mangalyam invitation card.",
     "details": {
@@ -1108,7 +1111,7 @@ export const products: Product[] = [
     "gallery": [
       "/images/mangalyam/1.jpg",
       "/images/mangalyam/2.jpg",
-      "/images/mangalyam/Untitled.jpg"
+      "/images/mangalyam/3.jpg"
     ],
     "description": "A beautiful Mangalyam invitation card.",
     "details": {
@@ -1126,7 +1129,7 @@ export const products: Product[] = [
     "gallery": [
       "/images/mangalyam/1.jpg",
       "/images/mangalyam/2.jpg",
-      "/images/mangalyam/Untitled.jpg"
+      "/images/mangalyam/3.jpg"
     ],
     "description": "A beautiful Mangalyam invitation card.",
     "details": {
@@ -1158,10 +1161,11 @@ export const products: Product[] = [
     "title": "Matt and Gold",
     "category": "Wedding",
     "price": 3500,
-    "image": "https://picsum.photos/seed/matt-and-gold/600/600",
+    "image": "/images/matt n gold/2.jpg",
     "gallery": [
-      "https://picsum.photos/seed/matt-and-gold/600/600",
-      "https://picsum.photos/seed/matt-and-gold-1/600/600"
+      "/images/matt n gold/2.jpg",
+      "/images/matt n gold/3.jpg",
+      "/images/matt n gold/Untitled.jpg"
     ],
     "description": "A beautiful Matt and Gold invitation card.",
     "details": {
@@ -1212,10 +1216,10 @@ export const products: Product[] = [
     "title": "Moorthi & Emerald",
     "category": "Wedding",
     "price": 1000,
-    "image": "https://picsum.photos/seed/moorthi-emerald/600/600",
+    "image": "/images/moorthi-emarald/1.jpg",
     "gallery": [
-      "https://picsum.photos/seed/moorthi-emerald/600/600",
-      "https://picsum.photos/seed/moorthi-emerald-1/600/600"
+      "/images/moorthi-emarald/1.jpg",
+      "/images/moorthi-emarald/2.jpg"
     ],
     "description": "A beautiful Moorthi & Emerald invitation card.",
     "details": {
@@ -1246,10 +1250,12 @@ export const products: Product[] = [
     "title": "Mural",
     "category": "Wedding",
     "price": 2650,
-    "image": "https://picsum.photos/seed/mural/600/600",
+    "image": "/images/mural2/1.jpg",
     "gallery": [
-      "https://picsum.photos/seed/mural/600/600",
-      "https://picsum.photos/seed/mural-1/600/600"
+      "/images/mural2/1.jpg",
+      "/images/mural2/2.jpg",
+      "/images/mural2/3.jpg",
+      "/images/mural2/4.jpg"
     ],
     "description": "A beautiful Mural invitation card.",
     "details": {
@@ -1639,7 +1645,6 @@ export const products: Product[] = [
     "image": "/images/SAGE BLOSSOM/SAGE BLOSSOM 1.png",
     "gallery": [
       "/images/SAGE BLOSSOM/SAGE BLOSSOM 1.png",
-      "/images/SAGE BLOSSOM/SAGE BLOSSOM 2.png",
       "/images/SAGE BLOSSOM/SAGE BLOSSOM 3.png"
     ],
     "description": "A beautiful Sage Blossom invitation card.",
@@ -1786,9 +1791,12 @@ export const products: Product[] = [
     "title": "Shubhamangalya Collections",
     "category": "Wedding",
     "price": 2750,
-    "image": "/images/SHUBHAMANGALYA COLLECTIONS2.png",
+    "image": "/images/SHUBHAMANGALYA-COLLETIONS3/SHUBHAMANGALYA1.png",
     "gallery": [
-      "/images/SHUBHAMANGALYA COLLECTIONS2.png"
+      "/images/SHUBHAMANGALYA-COLLETIONS3/SHUBHAMANGALYA1.png",
+      "/images/SHUBHAMANGALYA-COLLETIONS3/SHUBHAMANGALYA2.png",
+      "/images/SHUBHAMANGALYA-COLLETIONS3/SHUBHAMANGALYA3.png",
+      "/images/SHUBHAMANGALYA-COLLETIONS3/SHUBHAMANGALYA4.png"
     ],
     "description": "A beautiful Shubhamangalya Collections invitation card.",
     "details": {
@@ -1802,9 +1810,11 @@ export const products: Product[] = [
     "title": "Shubhamangalya Collections",
     "category": "Wedding",
     "price": 2850,
-    "image": "/images/SHUBHAMANGALYA COLLECTIONS2.png",
+    "image": "/images/SHUBHAMANGALYA-COLLETIONS1/SHUBHAMANGALYA COLLECTIONS 1.png",
     "gallery": [
-      "/images/SHUBHAMANGALYA COLLECTIONS2.png"
+      "/images/SHUBHAMANGALYA-COLLETIONS1/SHUBHAMANGALYA COLLECTIONS 1.png",
+      "/images/SHUBHAMANGALYA-COLLETIONS1/SHUBHAMANGALYA COLLECTIONS 2.png",
+      "/images/SHUBHAMANGALYA-COLLETIONS1/SHUBHAMANGALYA COLLECTIONS 3.png"
     ],
     "description": "A beautiful Shubhamangalya Collections invitation card.",
     "details": {
@@ -1818,9 +1828,11 @@ export const products: Product[] = [
     "title": "Shubhamangalya Collections",
     "category": "Wedding",
     "price": 2100,
-    "image": "/images/SHUBHAMANGALYA COLLECTIONS2.png",
+    "image": "/images/SHUBHAMANGALYA-COLLETIONS2/SHUBHAMANGALYA COLLECTIONS1.png",
     "gallery": [
-      "/images/SHUBHAMANGALYA COLLECTIONS2.png"
+      "/images/SHUBHAMANGALYA-COLLETIONS2/SHUBHAMANGALYA COLLECTIONS1.png",
+      "/images/SHUBHAMANGALYA-COLLETIONS2/SHUBHAMANGALYA COLLECTIONS3.png",
+      "/images/SHUBHAMANGALYA-COLLETIONS2/SHUBHAMANGALYA COLLECTIONS4.png"
     ],
     "description": "A beautiful Shubhamangalya Collections invitation card.",
     "details": {
@@ -1834,9 +1846,12 @@ export const products: Product[] = [
     "title": "Shubhamangalya Collections",
     "category": "Wedding",
     "price": 2750,
-    "image": "/images/SHUBHAMANGALYA COLLECTIONS2.png",
+    "image": "/images/SHUBHAMANGALYA-COLLETIONS3/SHUBHAMANGALYA1.png",
     "gallery": [
-      "/images/SHUBHAMANGALYA COLLECTIONS2.png"
+      "/images/SHUBHAMANGALYA-COLLETIONS3/SHUBHAMANGALYA1.png",
+      "/images/SHUBHAMANGALYA-COLLETIONS3/SHUBHAMANGALYA2.png",
+      "/images/SHUBHAMANGALYA-COLLETIONS3/SHUBHAMANGALYA3.png",
+      "/images/SHUBHAMANGALYA-COLLETIONS3/SHUBHAMANGALYA4.png"
     ],
     "description": "A beautiful Shubhamangalya Collections invitation card.",
     "details": {

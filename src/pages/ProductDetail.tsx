@@ -35,6 +35,7 @@ const ProductDetail = () => {
   const [showError, setShowError] = useState(false);
   
   useEffect(() => {
+    setActiveImage(0);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [id]);
 
